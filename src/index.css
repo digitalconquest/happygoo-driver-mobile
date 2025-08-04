@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Happy Go Brand Colors - Exact Logo Match */
+    --background: 248 250 252;
+    --foreground: 15 23 42;
+
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+
+    --popover: 255 255 255;
+    --popover-foreground: 15 23 42;
+
+    /* Primary - Exact Happy Go Red-Orange from logo */
+    --primary: 11 100% 54%;
+    --primary-foreground: 255 255 255;
+    --primary-light: 11 100% 64%;
+    --primary-dark: 11 100% 44%;
+
+    /* Secondary - Neutral grays */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 15 23 42;
+    --secondary-light: 210 40% 98%;
+
+    /* Success - Exact Bright Green from logo smile */
+    --success: 120 100% 40%;
+    --success-foreground: 255 255 255;
+    --success-light: 120 100% 50%;
+
+    /* Warning - Orange variant */
+    --warning: 38 92% 50%;
+    --warning-foreground: 255 255 255;
+    --warning-light: 38 92% 70%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 100 116 139;
+
+    --accent: 120 100% 40%;
+    --accent-foreground: 255 255 255;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 255 255 255;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 11 100% 54%;
+
+    --radius: 0.75rem;
+
+    /* Status colors using logo colors */
+    --online: 120 100% 40%;
+    --offline: 0 0% 60%;
+    --pending: 38 92% 50%;
+    --completed: 120 100% 40%;
+    --cancelled: 0 84% 60%;
+
+    /* Simple gradients - no color mixing */
+    --gradient-primary: linear-gradient(135deg, hsl(11 100% 54%), hsl(11 100% 64%));
+    --gradient-secondary: linear-gradient(135deg, hsl(210 40% 96%), hsl(210 40% 98%));
+    --gradient-success: linear-gradient(135deg, hsl(120 100% 40%), hsl(120 100% 50%));
+    --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.8));
+
+    /* Shadows using pure logo colors */
+    --shadow-primary: 0 10px 25px -3px hsla(11 100% 54% / 0.3);
+    --shadow-success: 0 10px 25px -3px hsla(120 100% 40% / 0.3);
+    --shadow-card: 0 4px 15px -3px hsla(0 0% 0% / 0.1);
+    --shadow-glow: 0 0 30px hsla(11 100% 54% / 0.4);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 15 23 42;
+    --foreground: 248 250 252;
+
+    --card: 30 41 59;
+    --card-foreground: 248 250 252;
+
+    --popover: 30 41 59;
+    --popover-foreground: 248 250 252;
+
+    /* Primary - Happy Go Red-Orange (same as light mode) */
+    --primary: 11 100% 54%;
+    --primary-foreground: 255 255 255;
+    --primary-light: 11 100% 64%;
+    --primary-dark: 11 100% 44%;
+
+    /* Secondary - Dark mode grays */
+    --secondary: 210 40% 15%;
+    --secondary-foreground: 248 250 252;
+    --secondary-light: 210 40% 20%;
+
+    /* Success - Bright Green (same as light mode) */
+    --success: 120 100% 40%;
+    --success-foreground: 255 255 255;
+    --success-light: 120 100% 50%;
+
+    /* Warning - Orange (same as light mode) */
+    --warning: 38 92% 50%;
+    --warning-foreground: 255 255 255;
+    --warning-light: 38 92% 70%;
+
+    --muted: 51 65 85;
+    --muted-foreground: 148 163 184;
+
+    --accent: 120 100% 40%;
+    --accent-foreground: 255 255 255;
+
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 248 250 252;
+
+    --border: 51 65 85;
+    --input: 51 65 85;
+    --ring: 11 100% 54%;
+
+    /* Status colors (same as light mode) */
+    --online: 120 100% 40%;
+    --offline: 100 116 139;
+    --pending: 38 92% 50%;
+    --completed: 120 100% 40%;
+    --cancelled: 0 84% 65%;
+
+    /* Simple gradients for dark mode */
+    --gradient-primary: linear-gradient(135deg, hsl(11 100% 54%), hsl(11 100% 64%));
+    --gradient-secondary: linear-gradient(135deg, hsl(210 40% 15%), hsl(210 40% 20%));
+    --gradient-success: linear-gradient(135deg, hsl(120 100% 40%), hsl(120 100% 50%));
+    --gradient-card: linear-gradient(135deg, rgba(30,41,59,0.95), rgba(30,41,59,0.8));
+
+    /* Shadows for dark mode */
+    --shadow-primary: 0 10px 25px -3px hsla(11 100% 54% / 0.4);
+    --shadow-success: 0 10px 25px -3px hsla(120 100% 40% / 0.4);
+    --shadow-card: 0 4px 15px -3px hsla(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 30px hsla(11 100% 54% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
